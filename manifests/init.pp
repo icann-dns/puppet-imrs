@@ -1,12 +1,13 @@
 # == Class: lroot
 #
 class imrs (
-  Boolean $operational,
+  String $operational,
   Hash    $location,
   Hash    $zones,
   Boolean $enable_identity = true,
   Boolean $enable_http = true,
 ) {
+  notify{$operational:}
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
     'Europe'                => '27',
