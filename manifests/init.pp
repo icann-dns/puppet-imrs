@@ -8,8 +8,8 @@ class imrs (
   Boolean $enable_http = true,
 ) {
   notify{$operational:}
-  notify{$location:}
-  notify{$zones:}
+  notify{"location ${location}":}
+  notify{"zones ${zones}":}
   fail('debuging')
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
