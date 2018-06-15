@@ -1,9 +1,9 @@
 # == Class: lroot
 #
 class imrs (
-  String $operational,
-  String    $location,
-  String    $zones,
+  Boolean $operational,
+  Hash    $location,
+  Hash    $zones,
   Boolean $enable_identity = true,
   Boolean $enable_http = true,
 ) {
