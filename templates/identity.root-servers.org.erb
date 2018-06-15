@@ -29,7 +29,7 @@ $TTL 3600
   if @ipv6_capable
     @Unicast6 = eval("@ipaddress6_#{@ipv6_primary_interface}")
   end
-  @Town     = @location['town'] ? @location['town'] : ""
+  @Town     = @location.fetch('town', '')
   @State    = @location['state'] ? @location['state'] : ""
   @Country  = @location['country'] ? @location['country'] : ""
   @Region   = @location['region'] ? @location['region'] : ""

@@ -5,4 +5,16 @@ fixtures:
       stdlib:
         repo: https://github.com/puppetlabs/puppetlabs-stdlib.git
         ref: 4.13.1
+      bind:
+        repo: https://github.com/thias/puppet-bind.git
+        ref: 0.5.3
+      zabbix_server:
+        repo: git@git.dns.icann.org:dns-eng/puppet-zabbix_server.git
+        ref: 0.1.0
+      nexpose:
+        repo: https://github.com/icann-dns/puppet-nexpose.git
+        ref: v0.1.5
+      apache:
+        repo: https://github.com/puppetlabs/puppetlabs-apache.git
+        ref: 1.10.0
     forge_modules:
