@@ -15,7 +15,7 @@ class imrs (
     'AsiaPacific'           => '30',
     default                 => '26'
   }
-  $facts_dir = $::kernel ? {
+  $facts_dir = $facts['kernel']  ? {
     'FreeBSD' => '--puppet-facts-dir /var/puppet/facts.d ',
     default   => '',
   }
@@ -47,7 +47,9 @@ class imrs (
     }
   }
   if $enable_identity {
-    include imrs::identity
+    class { 'imrs::identity':
+      location => $location,
+    }
   }
   if $enable_http {
     class { 'imrs::http':

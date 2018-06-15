@@ -1,0 +1,6 @@
+Gemfile:
+  required:
+    ':development':
+      - gem: nexpose
+        version: 0.9.8
+      - gem: rspec-puppet-utils

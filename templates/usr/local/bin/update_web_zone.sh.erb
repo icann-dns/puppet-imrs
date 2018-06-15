@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -e
+PATH=/bin:/usr/bin:/usr/local/bin
+WEB_FOLDER=<%= @dir_base %>/zone_distribution
+TMP_DIR=$(mktemp -d)
+for ZONE in . arpa. root-servers.net. 
+do 
+  if [ "${ZONE}" == "." ]
+  then
+    ZONE_FILE=root.txt
+  else
+    ZONE_FILE=${ZONE}txt
+  fi
+
+  CURRENT_SOA=$(dig ${ZONE} @199.7.83.42)
+  SOA_IN_FILE=$(awk '$4=="SOA" {print $7; exit}' ${WEB_FOLDER}/${ZONE_FILE}) 
+  if [ "${CURRENT_SOA}" != "${SOA_IN_FILE}" ] 
+  then
+    dig -b127.0.0.1 axfr ${ZONE} @199.7.83.42 | grep -v "^;" > ${TMP_DIR}/${ZONE_FILE} && \
+      mv ${TMP_DIR}/${ZONE_FILE} ${WEB_FOLDER}/${ZONE_FILE}
+  fi
+done
+rm -rf ${TMP_DIR}

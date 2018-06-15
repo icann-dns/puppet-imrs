@@ -52,7 +52,7 @@ class imrs::http (
   file{'/usr/local/bin/update_web_zone.sh':
       ensure  => present,
       mode    => '0500',
-      content => template('zone_distribution/usr/local/bin/update_web_zone.sh.erb'),
+      content => template('imrs/usr/local/bin/update_web_zone.sh.erb'),
   }
   cron {
     '/usr/local/bin/update_web_zone.sh':
@@ -68,6 +68,7 @@ class imrs::http (
     organisation => 'ICANN',
     unit         => 'LROOT',
   }
+  include nginx
   create_resources('nginx::resource::vhost', $vhost)
   Self_signed<| |> -> Nginx::Resource::Vhost<| |>
 }

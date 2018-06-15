@@ -1,0 +1,8 @@
+topdomain: root-servers.org
+ipv4_capable: true
+ipv6_capable: true
+ipv4_primary_interface: eth0
+ipv6_primary_interface: eth0
+ipaddress_eth0: 192.0.2.1
+ipaddress6_eth0: 2001:db8:1
+ipaddress6: 2001:db8:1

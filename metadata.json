@@ -11,7 +11,7 @@
       "version_requirement": ">= 4.25.1 <5.0.0"
     },
     {
-      "name": "puppetlabs-apache",
+      "name": "voxpupuli-nginx",
       "version_requirement": ">= 1.10.0 <5.0.0"
     },
     {

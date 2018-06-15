@@ -30,9 +30,9 @@ $TTL 3600
     @Unicast6 = eval("@ipaddress6_#{@ipv6_primary_interface}")
   end
   @Town     = @location.fetch('town', '')
-  @State    = @location['state'] ? @location['state'] : ""
-  @Country  = @location['country'] ? @location['country'] : ""
-  @Region   = @location['region'] ? @location['region'] : ""
+  @State    = @location.fetch('state', '')
+  @Country  = @location.fetch('country', '')
+  @Region   = @location.fetch('region', '')
 -%>
 
 @   SOA   <%= @fqdn %>. noc.dns.icann.org. 1 3600 1800 7200 3600
