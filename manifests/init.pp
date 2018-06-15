@@ -2,12 +2,15 @@
 #
 class imrs (
   String $operational,
-  Hash    $location,
-  Hash    $zones,
+  String    $location,
+  String    $zones,
   Boolean $enable_identity = true,
   Boolean $enable_http = true,
 ) {
   notify{$operational:}
+  notify{$operational:}
+  notify{$operational:}
+  fail('debuging')
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
     'Europe'                => '27',
