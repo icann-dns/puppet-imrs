@@ -7,7 +7,6 @@ class imrs (
   Boolean $enable_identity = true,
   Boolean $enable_http = true,
 ) {
-  fail("operational: ${operational}, location ${location}, zones ${zones}")
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
     'Europe'                => '27',
