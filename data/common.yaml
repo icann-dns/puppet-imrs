@@ -1,3 +1,8 @@
+imrs::operational: ~
+imrs::location: ~
+imrs::zones: ~
+imrs::enable_identity: true,
+imrs::enable_http: true,
 imrs::identity::bind_conf_file: /etc/bind/named.conf
 imrs::identity::bind_conf: {}
 imrs::identity::nsid: "%{facts.fqdn}"
