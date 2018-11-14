@@ -1,1 +1,4 @@
 imrs::identity::bind_conf_file: /etc/bind/named.conf
+imrs::identity::bind_conf: {}
+imrs::identity::nsid: "%{facts.fqdn}"
+

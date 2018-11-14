@@ -20,8 +20,8 @@
 $ORIGIN identity.l.root-servers.org.
 $TTL 3600
 
-@   SOA   <%= @un_locode %>.l.root. noc.dns.icann.org. 1 3600 1800 7200 3600
+@   SOA   <%= @nsid %>. noc.dns.icann.org. 1 3600 1800 7200 3600
     NS    beacon.l.root-servers.org.
-    TXT   "<%= @un_locode %>.l.root."
+    TXT   "<%= @nsid %>."
 
-*   TXT   "<%= @un_locode %>.l.root."
+*   TXT   "<%= @nsid %>."
