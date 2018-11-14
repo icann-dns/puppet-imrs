@@ -4,8 +4,9 @@ class imrs (
   Boolean $operational,
   Hash    $location,
   Hash    $zones,
-  Boolean $enable_identity = true,
-  Boolean $enable_http = true,
+  Boolean $enable_identity,
+  Boolean $enable_http,
+  String  $nsid,
 ) {
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
@@ -49,6 +50,7 @@ class imrs (
   if $enable_identity {
     class { 'imrs::identity':
       location => $location,
+      nsid     => $nsid,
     }
   }
   if $enable_http {
