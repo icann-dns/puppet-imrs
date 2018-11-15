@@ -3,6 +3,9 @@
 All notable changes to this project will be documented in this file.
 
 
+## Release 0.2.2 14 Nov 2018
+* Ensure the HostId header matches the nsid
+
 ## Release 0.2.1 14 Nov 2018
 * allow users to pass an explicit nsid
 
