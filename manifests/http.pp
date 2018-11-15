@@ -1,7 +1,8 @@
 # == Class: zone_distribution
 #
 class imrs::http (
-  Hash $location
+  Hash   $location,
+  String $host_header,
 ) {
   $dir_base = $::kernel ? {
     'FreeBSD' => '/usr/local/www',
@@ -14,11 +15,11 @@ class imrs::http (
         ipv6_enable       => true,
         listen_ip         => get_addresses('nginx', true, true, false),
         ipv6_listen_ip    => get_addresses('nginx', true, false, true),
-        add_header        => { 'HostId' => $::fqdn },
+        add_header        => { 'HostId' => $host_header },
         autoindex         => 'on',
         ssl               => true,
-        ssl_cert          => "/etc/ssl/certs/puppet_self_signed_${::fqdn}.pem",
-        ssl_key           => "/etc/ssl/private/puppet_self_signed_${::fqdn}.key",
+        ssl_cert          => "/etc/ssl/certs/puppet_self_signed_${host_header}.pem",
+        ssl_key           => "/etc/ssl/private/puppet_self_signed_${host_header}.key",
         ssl_protocols     => 'TLSv1 TLSv1.1 TLSv1.2',
         www_root          => $www_root,
       },
@@ -27,11 +28,11 @@ class imrs::http (
     $vhost = {
       'zone_distribution' => {
         listen_ip         => get_addresses('nginx', true, true, false),
-        add_header        => { 'HostId' => $::fqdn },
+        add_header        => { 'HostId' => $host_header },
         autoindex         => 'on',
         ssl               => true,
-        ssl_cert          => "/etc/ssl/certs/puppet_self_signed_${::fqdn}.pem",
-        ssl_key           => "/etc/ssl/private/puppet_self_signed_${::fqdn}.key",
+        ssl_cert          => "/etc/ssl/certs/puppet_self_signed_${host_header}.pem",
+        ssl_key           => "/etc/ssl/private/puppet_self_signed_${host_header}.key",
         ssl_protocols     => 'TLSv1 TLSv1.1 TLSv1.2',
         www_root          => $www_root,
       },
@@ -61,7 +62,7 @@ class imrs::http (
       minute  => '*/5',
       require => File['/usr/local/bin/update_web_zone.sh', $www_root];
   }
-  self_signed {$::fqdn:
+  self_signed {$host_header:
     country      => $location['country'],
     state        => $location['state'],
     locality     => $location['town'],
