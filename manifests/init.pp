@@ -55,8 +55,8 @@ class imrs (
   }
   if $enable_http {
     class { 'imrs::http':
-      location    => $location,
-      host_header => $nsid,
+      location => $location,
+      host_id  => $nsid,
     }
   }
 }
