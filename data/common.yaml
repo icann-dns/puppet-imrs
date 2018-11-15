@@ -8,5 +8,5 @@ imrs::identity::location: {}
 imrs::identity::bind_conf_file: /etc/bind/named.conf
 imrs::identity::bind_conf: {}
 imrs::identity::nsid: "%{facts.fqdn}"
-imrs::http::host_header: "%{facts.fqdn}"
+imrs::http::host_id: "%{facts.fqdn}"
 imrs::http::location: {}

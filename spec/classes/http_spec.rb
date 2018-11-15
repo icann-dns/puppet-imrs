@@ -71,7 +71,7 @@ describe 'imrs::http' do
           )
         end
         it do
-          is_expected.to contain_self_signed('http.example.com').with(
+          is_expected.to contain_self_signed('http.l.root-servers.org').with(
             country: 'United States',
             state: 'Virginia',
             locality: 'Reston',
@@ -95,7 +95,7 @@ describe 'imrs::http' do
 
           it { is_expected.to compile }
           it do
-            is_expected.to contain_self_signed('http.example.com').with(
+            is_expected.to contain_self_signed('http.l.root-servers.org').with(
               country: 'foobar',
               state: 'foobar',
               locality: 'foobar',
