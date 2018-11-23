@@ -10,7 +10,7 @@ class imrs::http (
   }
   $www_root = "${dir_base}/zone_distribution"
   if str2bool($::ipv6_capable) {
-    $vhost = {
+    $server = {
       'zone_distribution' => {
         ipv6_enable       => true,
         listen_ip         => get_addresses('nginx', true, true, false),
@@ -24,7 +24,7 @@ class imrs::http (
       },
     }
   } else {
-    $vhost = {
+    $server = {
       'zone_distribution' => {
         listen_ip         => get_addresses('nginx', true, true, false),
         add_header        => { 'HostId' => $host_id },
@@ -67,6 +67,6 @@ class imrs::http (
     unit         => 'LROOT',
   }
   include nginx
-  create_resources('nginx::resource::vhost', $vhost)
+  create_resources('nginx::resource::server', $server)
   Self_signed<| |> -> Nginx::Resource::Vhost<| |>
 }
