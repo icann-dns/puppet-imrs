@@ -60,7 +60,7 @@ class imrs::http (
     minute  => '*/5',
     require => File['/usr/local/bin/update_web_zone.sh', $www_root];
   }
-  self_signed {'https://http.l.root-servers.org':
+  self_signed {'http.l.root-servers.org':
     country      => $location['country'],
     state        => $location['state'],
     locality     => $location['town'],
