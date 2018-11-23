@@ -3,6 +3,9 @@
 All notable changes to this project will be documented in this file.
 
 
+## Release 0.3.0 23 Nov 2018
+* move TLS configueration outsdide out side of module and update to most recent nginx version
+
 ## Release 0.2.2 15 Nov 2018
 * Ensure the HostId header matches the nsid
 
