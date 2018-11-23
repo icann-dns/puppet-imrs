@@ -68,5 +68,5 @@ class imrs::http (
   }
   include nginx
   create_resources('nginx::resource::server', $server)
-  Self_signed<| |> -> Nginx::Resource::Vhost<| |>
+  Self_signed<| |> -> Nginx::Resource::Server<| |>
 }
