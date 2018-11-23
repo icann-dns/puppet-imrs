@@ -22,7 +22,7 @@ fixtures:
         ref: v0.1.5
       nginx:
         repo: https://github.com/voxpupuli/puppet-nginx
-        ref: v0.2.7
+        ref: v0.15.0
       self_signed:
         repo: git@git.dns.icann.org:dns-eng/puppet-self_signed.git
         ref: 0.1.0
