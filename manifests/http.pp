@@ -20,7 +20,6 @@ class imrs::http (
         ssl               => true,
         ssl_cert          => '/etc/ssl/certs/puppet_self_signed_http.l.root-servers.org.pem',
         ssl_key           => '/etc/ssl/private/puppet_self_signed_http.l.root-servers.org.key',
-        ssl_protocols     => 'TLSv1 TLSv1.1 TLSv1.2',
         www_root          => $www_root,
       },
     }
