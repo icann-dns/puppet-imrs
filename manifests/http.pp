@@ -64,7 +64,7 @@ class imrs::http (
     state        => $location['state'],
     locality     => $location['town'],
     organisation => 'ICANN',
-    unit         => 'LROOT',
+    unit         => 'IMRS',
   }
   include nginx
   create_resources('nginx::resource::server', $server)

@@ -76,7 +76,7 @@ describe 'imrs::http' do
             state: 'Virginia',
             locality: 'Reston',
             organisation: 'ICANN',
-            unit: 'LROOT',
+            unit: 'IMRS',
           )
         end
       end
@@ -100,7 +100,7 @@ describe 'imrs::http' do
               state: 'foobar',
               locality: 'foobar',
               organisation: 'ICANN',
-              unit: 'LROOT',
+              unit: 'IMRS',
             )
           end
         end
