@@ -14,7 +14,8 @@ class imrs (
     'LatinAmericaCaribbean' => '28',
     'Africa'                => '29',
     'AsiaPacific'           => '30',
-    default                 => '26'
+    'Development'           => '72',
+    default                 => '72'
   }
   $facts_dir = $facts['kernel']  ? {
     'FreeBSD' => '--puppet-facts-dir /var/puppet/facts.d ',
@@ -22,17 +23,6 @@ class imrs (
   }
   $cron_command = "/usr/local/bin/zone_check.py ${facts_dir} --zone arpa.,.,root-servers.net. --puppet-facts l.root-servers.net"
 
-  if $::trusted['certname'] !~ /^ac\d\d\.xz-stp/ and $operational {
-    $zones.keys.each |String $zone| {
-      @@nagios_service{"${::fqdn}_HTTP_ZONE_${zone}":
-        ensure              => present,
-        use                 => 'generic-service',
-        host_name           => $::fqdn,
-        service_description => "HTTP_ZONE_${zone}",
-        check_command       => "check_nrpe_args!check_http_zone!${zone}",
-      }
-    }
-  }
   if $::trusted['certname'] !~ /^ac\d\d\.xz-stp/ {
     @@zabbix_host { $::fqdn:
       ensure      => present,
