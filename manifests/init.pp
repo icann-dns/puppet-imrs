@@ -1,4 +1,4 @@
-# == Class: lroot
+# == Class: imrs
 #
 class imrs (
   Boolean $operational,
@@ -23,19 +23,17 @@ class imrs (
   }
   $cron_command = "/usr/local/bin/zone_check.py ${facts_dir} --zone arpa.,.,root-servers.net. --puppet-facts l.root-servers.net"
 
-  if $::trusted['certname'] !~ /^ac\d\d\.xz-stp/ {
-    @@zabbix_host { $::fqdn:
-      ensure      => present,
-      operational => $operational,
-      groupids    => ['2', '8', $region_groupid],
-      templateids => ['10105',],
-    }
-    @@nexpose_host { $::fqdn:
-      ensure       => present,
-      nexpose_site => 'lroot',
-      operational  => true,
-      require      => Nexpose_site['lroot'];
-    }
+  @@zabbix_host { $::fqdn:
+    ensure      => present,
+    operational => $operational,
+    groupids    => ['2', '8', $region_groupid],
+    templateids => ['10105',],
+  }
+  @@nexpose_host { $::fqdn:
+    ensure       => present,
+    nexpose_site => 'lroot',
+    operational  => true,
+    require      => Nexpose_site['lroot'];
   }
   if $enable_identity {
     class { 'imrs::identity':

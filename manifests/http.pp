@@ -1,4 +1,4 @@
-# == Class: zone_distribution
+# == Class: imrs::http
 #
 class imrs::http (
   Hash   $location,

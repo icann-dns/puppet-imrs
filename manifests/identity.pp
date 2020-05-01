@@ -1,4 +1,4 @@
-#
+# == Class: imrs::identity
 #
 class imrs::identity (
   Stdlib::Absolutepath $bind_conf_file,
