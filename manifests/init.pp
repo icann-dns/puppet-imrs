@@ -1,16 +1,16 @@
 # == Class: imrs
 #
 class imrs (
-  Boolean        $operational,
-  Hash           $location,
-  Hash           $zones,
-  Boolean        $enable_identity,
-  Boolean        $enable_http,
-  String         $nsid,
-  Boolean        $enable_nexpose,
-  Boolean        $enable_zabbix,
-  String         $nexpose_site,
-  Array[Integer] $zabbix_template_id,
+  Boolean       $operational,
+  Hash          $location,
+  Hash          $zones,
+  Boolean       $enable_identity,
+  Boolean       $enable_http,
+  String        $nsid,
+  Boolean       $enable_nexpose,
+  Boolean       $enable_zabbix,
+  String        $nexpose_site,
+  Array[String] $zabbix_template_id,
 ) {
   $region_groupid = $location['region'] ? {
     'NorthAmerica'          => '26',
