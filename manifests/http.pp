@@ -46,7 +46,7 @@ class imrs::http (
   ]:
     ensure  => present,
     content => 'File not Generated check back in 5 minutes',
-    replace => false;
+    replace => false,
     require => File[$www_root];
   }
   file{'/usr/local/bin/update_web_zone.sh':
