@@ -7,9 +7,7 @@ class imrs (
   Boolean       $enable_identity,
   Boolean       $enable_http,
   String        $nsid,
-  Boolean       $enable_nexpose,
   Boolean       $enable_zabbix,
-  String        $nexpose_site,
   Array[String] $zabbix_template_id,
 ) {
   $region_groupid = $location['region'] ? {
@@ -33,14 +31,6 @@ class imrs (
       operational => $operational,
       groupids    => ['2', '8', $region_groupid],
       templateids => $zabbix_template_id,
-    }
-  }
-  if $enable_nexpose {
-    @@nexpose_host { $::fqdn:
-      ensure       => present,
-      nexpose_site => $nexpose_site,
-      operational  => true,
-      require      => Nexpose_site[$nexpose_site];
     }
   }
   if $enable_identity {
