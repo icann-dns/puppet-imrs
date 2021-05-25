@@ -10,8 +10,6 @@ imrs::identity::bind_conf: {}
 imrs::identity::nsid: "%{facts.fqdn}"
 imrs::http::host_id: "%{facts.fqdn}"
 imrs::http::location: {}
-imrs::enable_nexpose: true
 imrs::enable_zabbix: true
-imrs::nexpose_site: 'imrs'
 imrs::zabbix_template_id:
   - '10001'

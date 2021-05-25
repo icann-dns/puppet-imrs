@@ -46,14 +46,6 @@ describe 'imrs' do
               templateids: ['10105'],
             )
           end
-          it do
-            is_expected.to contain_nexpose_host('imrs.example.com').with(
-              ensure: 'present',
-              nexpose_site: 'lroot',
-              operational: true,
-              require: 'Nexpose_site[lroot]',
-            )
-          end
         end
       end
       describe 'Change Defaults' do
