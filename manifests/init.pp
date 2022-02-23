@@ -26,7 +26,7 @@ class imrs (
   $cron_command = "/usr/local/bin/zone_check.py ${facts_dir} --zone arpa.,.,root-servers.net. --puppet-facts l.root-servers.net"
 
   if $enable_zabbix {
-    @@zabbix_host { $::fqdn:
+    @@z_host { $::fqdn:
       ensure      => present,
       operational => $operational,
       groupids    => ['2', '8', $region_groupid],
