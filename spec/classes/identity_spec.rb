@@ -24,31 +24,26 @@ describe 'imrs::identity' do
     context "on #{os}" do
       let(:facts) { facts }
 
-      if facts[:kernel] == 'FreeBSD'
-        let(:file) { '/usr/local/etc/namedb/named.conf' }
+      if facts[:os]['distro']['codename'] == 'bionic'
+        let(:zonedir) { '/var/named' }
       else
-        let(:file) { '/etc/bind/named.conf' }
+        let(:zonedir) { '/etc/bind/zones' }
       end
 
       describe 'check default config' do
         it { is_expected.to compile.with_all_deps }
-        it { is_expected.to contain_bind__server__conf(file) }
+        it { is_expected.to contain_bind__server__conf('/etc/bind/named.conf') }
         it do
-          is_expected.to contain_bind__server__file(
-            'identity.l.root-servers.org',
-          ).with_content(
-            %r{SOA\s+foobar.example.com},
-          ).with_content(
-            %r{^\s+A\s+192.0.2.1},
-          ).with_content(
-            %r{^\s+AAAA\s+2001:db8:1},
-          ).with_content(
-            %r{^\s+TXT\s+"foobar.example.com"\s+"Los Angeles"\s+"California"\s+"United States"\s+"NorthAmerica"},
-          ).with_content(
-            %r{^\*\s+A\s+192.0.2.1},
-          ).with_content(
-            %r{^\*\s+AAAA\s+2001:db8:1},
-          )
+          is_expected.to contain_bind__server__file('identity.l.root-servers.org')
+            .with_zonedir(zonedir)
+            .with_content(%r{SOA\s+foobar.example.com})
+            .with_content(%r{^\s+A\s+192.0.2.1})
+            .with_content(%r{^\s+AAAA\s+2001:db8:1})
+            .with_content(
+              %r{^\s+TXT\s+"foobar.example.com"\s+"Los Angeles"\s+"California"\s+"United States"\s+"NorthAmerica"},
+            )
+            .with_content(%r{^\*\s+A\s+192.0.2.1})
+            .with_content(%r{^\*\s+AAAA\s+2001:db8:1})
         end
       end
       describe 'Change Defaults' do

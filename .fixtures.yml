@@ -16,7 +16,7 @@ fixtures:
         ref: 0.5.3
       zabbix_server:
         repo: git@git.dns.icann.org:dns-eng/puppet-zabbix_server.git
-        ref: 0.1.0
+        ref: 0.2.5
       nexpose:
         repo: https://github.com/icann-dns/puppet-nexpose.git
         ref: v0.1.5
@@ -26,4 +26,6 @@ fixtures:
       self_signed:
         repo: git@git.dns.icann.org:dns-eng/puppet-self_signed.git
         ref: 0.1.0
+      cron:
+        repo: https://github.com/puppetlabs/puppetlabs-cron_core.git
     forge_modules:

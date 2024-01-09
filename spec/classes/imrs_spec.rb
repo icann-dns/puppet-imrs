@@ -39,11 +39,11 @@ describe 'imrs' do
           subject { exported_resources }
 
           it do
-            is_expected.to contain_zabbix_host('imrs.example.com').with(
+            is_expected.to contain_z_host('imrs.example.com').with(
               ensure: 'present',
               operational: true,
               groupids: ['2', '8', '26'],
-              templateids: ['10105'],
+              templateids: ['10001'],
             )
           end
         end
@@ -56,7 +56,7 @@ describe 'imrs' do
             subject { exported_resources }
 
             it do
-              is_expected.to contain_zabbix_host(
+              is_expected.to contain_z_host(
                 'imrs.example.com',
               ).with_operational(false)
             end
@@ -69,11 +69,11 @@ describe 'imrs' do
             subject { exported_resources }
 
             it do
-              is_expected.to contain_zabbix_host('imrs.example.com').with(
+              is_expected.to contain_z_host('imrs.example.com').with(
                 ensure: 'present',
                 operational: true,
                 groupids: ['2', '8', '27'],
-                templateids: ['10105'],
+                templateids: ['10001'],
               )
             end
           end
