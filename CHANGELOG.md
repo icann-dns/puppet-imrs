@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.5.0 23 Jan 2024
+* Fix spec test
+* update to support different zonedirs due to apparmour
 
 ## Release 0.3.0 23 Nov 2018
 * move TLS configueration outsdide out side of module and update to most recent nginx version
