@@ -4,8 +4,8 @@ defaults:
   datadir: 'data'
   data_hash: 'yaml_data'
 hierarchy:
-  - name: "kernel"
-    path: "%{kernel}.yaml"
+  - name: "codename"
+    path: "%{os.distro.codename}.yaml"
   - name: "common"
     path: "common.yaml"
 

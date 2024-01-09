@@ -1,11 +1,15 @@
 {
   "name": "icann-imrs",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "author": "john.bond@icann.org",
   "summary": "",
   "license": "Apache-2.0",
   "source": "",
   "dependencies": [
+    {
+      "name": "puppetlabs-cron_core",
+      "version_requirement": ">= 1.31.0 <2.0.0"
+    },
     {
       "name": "puppetlabs-stdlib",
       "version_requirement": ">= 4.25.1 <5.0.0"
@@ -29,21 +33,10 @@
   ],
   "operatingsystem_support": [
     {
-      "operatingsystem": "Debian",
-      "operatingsystemrelease": [
-        "8"
-      ]
-    },
-    {
-      "operatingsystem": "FreeBSD",
-      "operatingsystemrelease": [
-        "10"
-      ]
-    },
-    {
       "operatingsystem": "Ubuntu",
       "operatingsystemrelease": [
-        "16.04"
+        "18.04",
+        "20.04"
       ]
     }
   ],
