@@ -1,3 +1,7 @@
+# @param bind_conf_file pat to the bind config file
+# @param bind_conf hash of bind config
+# @param location the server location
+# @param nsid the nsid value to use
 # @param zonedir the location to store none static zones
 class imrs::identity (
   Stdlib::Absolutepath $bind_conf_file,
@@ -7,14 +11,19 @@ class imrs::identity (
   Stdlib::Unixpath     $zonedir = '/etc/bind/zones',
 ) {
   require bind
-  $bind_server_conf = {$bind_conf_file => $bind_conf}
-  create_resources(bind::server::conf, $bind_server_conf)
-  if $::topdomain == 'l.dns.icann.org' {
-    Bind::Server::Conf[$bind_conf_file] {
-      server_id => $nsid,
-      hostname  => $nsid,
-    }
+  $zones = {
+    'identity.l.root-servers.org' => [
+      'type master',
+      "file \"${zonedir}/identity.l.root-servers.org\"",
+    ],
   }
+  bind::server::conf { $bind_conf_file:
+    server_id => $nsid,
+    hostname  => $nsid,
+    zones     => $zones,
+    *         => $bind_conf,
+  }
+
   file { $zonedir:
     ensure => directory,
     owner  => 'root',
