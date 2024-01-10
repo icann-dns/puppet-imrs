@@ -13,3 +13,4 @@ imrs::http::location: {}
 imrs::enable_zabbix: true
 imrs::zabbix_template_id:
   - '10001'
+imrs::identity::zonedir: '/etc/bind/zones'
