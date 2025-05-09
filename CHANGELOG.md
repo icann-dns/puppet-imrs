@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.6.0 9 May 2025
+* Drop legacy facts
+
 ## Release 0.5.2 23 Jan 2024
 * update handeling of the identiy file so the zone dir is munged in puppet
 
