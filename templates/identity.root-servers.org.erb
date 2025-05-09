@@ -35,7 +35,7 @@ $TTL 3600
   @Region   = @location.fetch('region', '')
 -%>
 
-@   SOA   <%= @fqdn %>. noc.dns.icann.org. 1 3600 1800 7200 3600
+@   SOA   <%= @facts['networking']['fqdn'] %>. noc.dns.icann.org. 1 3600 1800 7200 3600
     NS    beacon.l.root-servers.org.
 <%- if @ipv4_capable -%>
     A     <%= @Unicast4 %>
@@ -43,7 +43,7 @@ $TTL 3600
 <%- if  @ipv6_capable -%>
     AAAA  <%= @Unicast6 %>
 <%- end -%>
-    TXT   "<%= @fqdn %>" "<%= @Town %>" "<%= @State %>" "<%= @Country %>" "<%= @Region %>"
+    TXT   "<%= @facts['networking']['fqdn'] %>" "<%= @Town %>" "<%= @State %>" "<%= @Country %>" "<%= @Region %>"
 
 <%- if @ipv4_capable -%>
 *   A     <%= @Unicast4 -%>
@@ -51,4 +51,4 @@ $TTL 3600
 <%- if @ipv6_capable -%>
 *   AAAA  <%= @Unicast6 %>
 <%- end -%>
-*   TXT   "<%= @fqdn %>" "<%= @Town %>" "<%= @State %>" "<%= @Country %>" "<%= @Region %>"
+*   TXT   "<%= @facts['networking']['fqdn'] %>" "<%= @Town %>" "<%= @State %>" "<%= @Country %>" "<%= @Region %>"
