@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.7.0 21 May 2025
+* Switch to using network::get_addresses
+
 ## Release 0.6.0 9 May 2025
 * Drop legacy facts
 
